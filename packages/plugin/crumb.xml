@@ -7,7 +7,7 @@
     <license>GPL v2 or later</license>
     <authorEmail>bmlt-enabled@googlegroups.com</authorEmail>
     <authorUrl>https://github.com/bmlt-enabled/crumb-joomla</authorUrl>
-    <version>0.9.0</version>
+    <version>0.10.0</version>
     <description>PLG_CONTENT_CRUMB_XML_DESCRIPTION</description>
     <namespace path="src">BmltEnabled\Plugin\Content\Crumb</namespace>
 
@@ -61,6 +61,7 @@
                     <option value="">PLG_CONTENT_CRUMB_FIELD_VIEW_DEFAULT</option>
                     <option value="list">PLG_CONTENT_CRUMB_FIELD_VIEW_LIST</option>
                     <option value="map">PLG_CONTENT_CRUMB_FIELD_VIEW_MAP</option>
+                    <option value="both">PLG_CONTENT_CRUMB_FIELD_VIEW_BOTH</option>
                 </field>
                 <field
                     name="language"
@@ -86,6 +87,17 @@
                     <option value="fi">Suomi (fi)</option>
                 </field>
                 <field
+                    name="hide_header"
+                    type="list"
+                    label="PLG_CONTENT_CRUMB_FIELD_HIDE_HEADER_LABEL"
+                    description="PLG_CONTENT_CRUMB_FIELD_HIDE_HEADER_DESC"
+                    default=""
+                >
+                    <option value="">PLG_CONTENT_CRUMB_FIELD_HIDE_HEADER_DEFAULT</option>
+                    <option value="0">PLG_CONTENT_CRUMB_FIELD_HIDE_HEADER_VISIBLE</option>
+                    <option value="1">PLG_CONTENT_CRUMB_FIELD_HIDE_HEADER_HIDDEN</option>
+                </field>
+                <field
                     name="css_template"
                     type="list"
                     label="PLG_CONTENT_CRUMB_FIELD_CSS_TEMPLATE_LABEL"
@@ -106,6 +118,17 @@
                     <option value="">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_DEFAULT</option>
                     <option value="1">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON</option>
                     <option value="0">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_OFF</option>
+                </field>
+                <field
+                    name="geolocation_on_load"
+                    type="list"
+                    label="PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON_LOAD_LABEL"
+                    description="PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON_LOAD_DESC"
+                    default=""
+                >
+                    <option value="">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON_LOAD_DEFAULT</option>
+                    <option value="1">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON_LOAD_YES</option>
+                    <option value="0">PLG_CONTENT_CRUMB_FIELD_GEOLOCATION_ON_LOAD_NO</option>
                 </field>
                 <field
                     name="geolocation_radius"
@@ -140,6 +163,26 @@
                     label="PLG_CONTENT_CRUMB_FIELD_COLUMNS_LABEL"
                     description="PLG_CONTENT_CRUMB_FIELD_COLUMNS_DESC"
                     hint="time,name,location,address,service_body"
+                    filter="string"
+                    default=""
+                />
+                <field
+                    name="show_formats"
+                    type="list"
+                    label="PLG_CONTENT_CRUMB_FIELD_SHOW_FORMATS_LABEL"
+                    description="PLG_CONTENT_CRUMB_FIELD_SHOW_FORMATS_DESC"
+                    default=""
+                >
+                    <option value="">PLG_CONTENT_CRUMB_FIELD_SHOW_FORMATS_DEFAULT</option>
+                    <option value="1">PLG_CONTENT_CRUMB_FIELD_SHOW_FORMATS_SHOWN</option>
+                    <option value="0">PLG_CONTENT_CRUMB_FIELD_SHOW_FORMATS_HIDDEN</option>
+                </field>
+                <field
+                    name="inline_formats"
+                    type="text"
+                    label="PLG_CONTENT_CRUMB_FIELD_INLINE_FORMATS_LABEL"
+                    description="PLG_CONTENT_CRUMB_FIELD_INLINE_FORMATS_DESC"
+                    hint="M,W"
                     filter="string"
                     default=""
                 />

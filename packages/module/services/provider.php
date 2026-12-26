@@ -17,7 +17,8 @@ use Joomla\DI\ServiceProviderInterface;
 return new class () implements ServiceProviderInterface {
     public function register(Container $container): void
     {
-        $container->registerServiceProvider(new ModuleDispatcherFactory('\\BmltEnabled\\Module\\Crumb\\Site'));
+        // Joomla appends `\Site` to the module namespace itself, here and in the manifest.
+        $container->registerServiceProvider(new ModuleDispatcherFactory('\\BmltEnabled\\Module\\Crumb'));
         $container->registerServiceProvider(new HelperFactory('\\BmltEnabled\\Module\\Crumb\\Site\\Helper'));
         $container->registerServiceProvider(new Module());
     }
