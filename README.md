@@ -14,7 +14,7 @@ Sister projects:
 ## Requirements
 
 - Joomla 4.0+, 5.x, or 6.x
-- PHP 8.2+
+- PHP 8.3+
 
 ## Install
 
@@ -97,7 +97,7 @@ make test        # phpunit
 
 ## CI / Release
 
-- PRs run lint + PHPUnit on PHP 8.2/8.3/8.4 + a package build (artifact uploaded).
+- PRs run lint + PHPUnit on PHP 8.3/8.4/8.5 + a package build (artifact uploaded).
 - Pushing a tag (`v0.1.0`, etc.) builds the package and creates a GitHub release with the zip attached.
 
 ## License
