@@ -8,3 +8,4 @@ declare(strict_types=1);
 \defined('_JEXEC') or define('_JEXEC', 1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/stubs/CMSPlugin.php';

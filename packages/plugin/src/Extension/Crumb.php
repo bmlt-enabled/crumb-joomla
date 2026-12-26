@@ -26,6 +26,12 @@ use Joomla\CMS\Plugin\CMSPlugin;
 final class Crumb extends CMSPlugin
 {
     /**
+     * Quoted values may contain `}` (e.g. update_url="…?id={meeting_id}"). The second
+     * alternative stops at the first `}` so a shortcode with an unbalanced quote still renders.
+     */
+    private const SHORTCODE_PATTERN = '/\{crumb(\s(?:[^}"\']++|"[^"]*+"|\'[^\']*+\')*+|\s[^}]*)?\}/i';
+
+    /**
      * @var bool
      */
     protected $autoloadLanguage = true;
@@ -42,28 +48,32 @@ final class Crumb extends CMSPlugin
         }
 
         $settings = [
-            'server'             => (string) $this->params->get('server', ''),
-            'service_body'       => (string) $this->params->get('service_body', ''),
-            'format_ids'         => (string) $this->params->get('format_ids', ''),
-            'view'               => (string) $this->params->get('view', ''),
-            'language'           => (string) $this->params->get('language', ''),
-            'css_template'       => (string) $this->params->get('css_template', ''),
-            'base_path'          => (string) $this->params->get('base_path', ''),
-            'geolocation'        => (string) $this->params->get('geolocation', ''),
-            'geolocation_radius' => (string) $this->params->get('geolocation_radius', ''),
-            'update_url'         => (string) $this->params->get('update_url', ''),
-            'columns'            => (string) $this->params->get('columns', ''),
-            'widget_config'      => (string) $this->params->get('widget_config', ''),
+            'server'              => (string) $this->params->get('server', ''),
+            'service_body'        => (string) $this->params->get('service_body', ''),
+            'format_ids'          => (string) $this->params->get('format_ids', ''),
+            'view'                => (string) $this->params->get('view', ''),
+            'language'            => (string) $this->params->get('language', ''),
+            'css_template'        => (string) $this->params->get('css_template', ''),
+            'base_path'           => (string) $this->params->get('base_path', ''),
+            'geolocation'         => (string) $this->params->get('geolocation', ''),
+            'geolocation_radius'  => (string) $this->params->get('geolocation_radius', ''),
+            'update_url'          => (string) $this->params->get('update_url', ''),
+            'columns'             => (string) $this->params->get('columns', ''),
+            'show_formats'        => (string) $this->params->get('show_formats', ''),
+            'inline_formats'      => (string) $this->params->get('inline_formats', ''),
+            'hide_header'         => (string) $this->params->get('hide_header', ''),
+            'geolocation_on_load' => (string) $this->params->get('geolocation_on_load', ''),
+            'widget_config'       => (string) $this->params->get('widget_config', ''),
         ];
 
         $article->text = preg_replace_callback(
-            '/\{crumb(\s+[^}]*)?\}/i',
+            self::SHORTCODE_PATTERN,
             static function (array $m) use ($settings): string {
                 $overrides = self::parseShortcodeArgs($m[1] ?? '');
                 return CrumbRenderer::render($settings, $overrides);
             },
             $article->text
-        );
+        ) ?? $article->text;
     }
 
     /**
@@ -80,11 +90,12 @@ final class Crumb extends CMSPlugin
 
         // Match key="…", key='…', or key=bareword.
         $pattern = '/([a-zA-Z_][a-zA-Z0-9_-]*)\s*=\s*("([^"]*)"|\'([^\']*)\'|([^\s"\'}]+))/';
-        preg_match_all($pattern, $raw, $matches, PREG_SET_ORDER);
+        preg_match_all($pattern, $raw, $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
         foreach ($matches as $m) {
             $key   = strtolower($m[1]);
             $value = $m[3] ?? $m[4] ?? $m[5] ?? '';
-            $out[$key] = $value;
+            // Editors store `&` as `&amp;`; decode so the renderer doesn't escape it twice.
+            $out[$key] = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
         return $out;
     }

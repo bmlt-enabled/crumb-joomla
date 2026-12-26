@@ -30,12 +30,14 @@ First boot takes ~30–60s while Joomla's silent installer initializes the datab
 - Username: `admin`
 - Password: `adminadminadmin`
 
-To target a specific Joomla major version (default is 5 LTS):
+To target a specific Joomla major version (default is 6):
 
 ```bash
-docker compose build --build-arg JOOMLA_TAG=6-php8.3-apache
+docker compose build --build-arg JOOMLA_TAG=5-php8.3-apache
 docker compose up
 ```
+
+Existing dev volumes keep the Joomla version they were created with. To switch versions, run `make nuke` first; this **deletes the dev site and its database**.
 
 ### Install / reinstall the package
 

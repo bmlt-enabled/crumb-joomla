@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 0.10.0 (December 26, 2026)
+
+### Added
+- **Both** option for Default View and `view="both"` — shows the map above the meeting list.
+- **Header** field — show or hide the widget's header bar. A `hideHeader` key in Widget Configuration wins over it.
+- **Show Formats** and **Inline Formats** fields, plus `show_formats` and `inline_formats` shortcode attributes.
+- **Ask for Location on Page Load** field and `geolocation_on_load` shortcode attribute — choose No to keep Near Me available without a location prompt when the page opens. Requires Crumb Widget 1.7.0 (loaded from the CDN).
+
+### Fixed
+- The **Crumb site module** rendered nothing because it had no dispatcher class and its namespace was registered incorrectly. It now shows the widget in its module position. If you published the module before, it will appear after updating.
+- Single-quoted and unquoted shortcode values (`view='map'`, `geolocation=true`) were read as empty. In particular, `geolocation=true` turned geolocation off.
+- Shortcode values containing `}` (e.g. `update_url="https://example.org/?id={meeting_id}"`) ended the shortcode early.
+- `&amp;` in shortcode values, as saved by Joomla's editors, was escaped twice, which broke queries with more than one parameter.
+- The **CSS Template** setting added a class but no styles, so Full Width (Force Viewport) had no effect. **Check your site after updating if you have Force Viewport selected:** it now takes effect, and on pages with a sidebar the widget is shifted or cut off. Choose None or Full Width there.
+
 ### Changed
 - **PHP 8.3 is now the minimum supported version.** PHP 8.2 security support ends on December 31, 2026. CI now runs PHPUnit on PHP 8.3, 8.4 and 8.5.
+- Updated development dependencies: PHPUnit 12.5 and PHP_CodeSniffer 4. Removed PHPCompatibility, which no lint rule used.
+- The Docker dev stack now runs Joomla 6 by default. Joomla 4 and 5 are still supported; use the `JOOMLA_TAG` build arg to test against 5.
+- Updated GitHub Actions: `actions/checkout` v7 and `actions/upload-artifact` v7.
 
 ## 0.9.0 (October 8, 2026)
 

@@ -1,6 +1,6 @@
-# Joomla 5 (LTS) by default; override with `docker compose build --build-arg JOOMLA_TAG=6-php8.3-apache`
-# to test against Joomla 6. The plugin and module are version-agnostic and work on 4, 5, and 6.
-ARG JOOMLA_TAG=5-php8.3-apache
+# Joomla 6 by default; override with `docker compose build --build-arg JOOMLA_TAG=5-php8.3-apache`
+# to test against Joomla 5. The plugin and module are version-agnostic and work on 4, 5, and 6.
+ARG JOOMLA_TAG=6-php8.3-apache
 FROM joomla:${JOOMLA_TAG}
 
 RUN apt-get update && \
