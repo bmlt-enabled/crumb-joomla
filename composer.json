@@ -9,7 +9,7 @@
     }
   ],
   "require": {
-    "php": ">=8.2"
+    "php": ">=8.3"
   },
   "require-dev": {
     "squizlabs/php_codesniffer": "^3.13",
@@ -28,7 +28,7 @@
       "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "platform": {
-      "php": "8.2.0"
+      "php": "8.3.0"
     }
   },
   "scripts": {

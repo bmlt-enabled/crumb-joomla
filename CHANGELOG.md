@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **PHP 8.3 is now the minimum supported version.** PHP 8.2 security support ends on December 31, 2026. CI now runs PHPUnit on PHP 8.3, 8.4 and 8.5.
+
 ## 0.9.0 (October 8, 2026)
 
 ### Added

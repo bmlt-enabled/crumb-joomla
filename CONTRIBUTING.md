@@ -9,7 +9,7 @@ The repo ships a Docker harness that brings up a real Joomla site backed by Mari
 ### One-time prerequisites
 
 - Docker Desktop (or any Docker Engine ≥ 24) with `docker compose`
-- PHP 8.2+ and Composer on the host (only needed to run `make lint` / `make test` outside the container)
+- PHP 8.3+ and Composer on the host (only needed to run `make lint` / `make test` outside the container)
 - `zip` and `xmllint` on the host (used by `make build` and CI's manifest validation)
 
 ### Bring up the stack
